@@ -8,6 +8,14 @@ export default [
     plugins: {
       prettier: prettierPlugin,
     },
+    languageOptions: {
+      globals: {
+        process: 'readonly',
+        setTimeout: 'readonly',
+        clearInterval: 'readonly',
+        setInterval: 'readonly',
+      },
+    },
     rules: {
       'prettier/prettier': 'error',
       'no-console': 'warn',
