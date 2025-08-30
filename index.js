@@ -2,7 +2,7 @@
 
 /**
  * Floyd CLI Launcher
- * 
+ *
  * This file determines whether to run the animation or the actual CLI.
  * Run with --animation flag to see the animated logo.
  */

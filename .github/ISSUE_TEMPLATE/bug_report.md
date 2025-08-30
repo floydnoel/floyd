@@ -11,6 +11,7 @@ A clear and concise description of what the bug is.
 
 **To Reproduce**
 Steps to reproduce the behavior:
+
 1. Run command '...'
 2. Type '...'
 3. See error
@@ -22,15 +23,17 @@ A clear and concise description of what you expected to happen.
 What actually happened instead.
 
 **Error output**
+
 ```
 Paste any error messages here
 ```
 
 **Environment:**
- - OS: [e.g. macOS 14.0, Ubuntu 22.04, Windows 11]
- - Node.js version: [e.g. 24.0.0]
- - Floyd version: [e.g. 1.0.0]
- - Model being used: [e.g. claude-3.5-sonnet]
+
+- OS: [e.g. macOS 14.0, Ubuntu 22.04, Windows 11]
+- Node.js version: [e.g. 24.0.0]
+- Floyd version: [e.g. 1.0.0]
+- Model being used: [e.g. claude-3.5-sonnet]
 
 **Additional context**
 Add any other context about the problem here.

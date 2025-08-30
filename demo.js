@@ -2,7 +2,7 @@
 
 /**
  * Floyd CLI Demo Script
- * 
+ *
  * This demonstrates the Floyd CLI architecture without requiring
  * an actual OpenRouter API key. It showcases the zero-dependency
  * approach and the modular structure.
@@ -29,14 +29,14 @@ console.log(terminal.formatDim('Dimmed text for less important info\n'));
 const contextManager = new ContextManager(1000);
 console.log(terminal.formatBold('Context Management:'));
 contextManager.addMessage('user', 'How do I create a React component?');
-contextManager.addMessage('assistant', 'Here\'s how to create a React component...');
+contextManager.addMessage('assistant', "Here's how to create a React component...");
 const stats = contextManager.getStats();
 console.log(`Messages: ${stats.messageCount}`);
 console.log(`Tokens: ${stats.currentTokens}/${stats.maxTokens}`);
 console.log(`Usage: ${stats.usage}%\n`);
 
 // Demonstrate File Handler
-const fileHandler = new FileHandler();
+// const fileHandler = new FileHandler(); // Not used in demo
 console.log(terminal.formatBold('File Operations:'));
 console.log('- Atomic file writes with automatic backups');
 console.log('- Undo/redo capability');
@@ -56,9 +56,9 @@ const commands = [
   '/clear - Clear screen',
   '/exit - Exit Floyd',
 ];
-commands.forEach(cmd => console.log(`  ${cmd}`));
+commands.forEach((cmd) => console.log(`  ${cmd}`));
 
-console.log('\n' + terminal.formatBold('Key Features:'));
+console.log(`\n${terminal.formatBold('Key Features:')}`);
 console.log('✅ Zero runtime dependencies');
 console.log('✅ Node.js 24+ with native features');
 console.log('✅ 100+ AI models via OpenRouter');

@@ -17,6 +17,7 @@ A clear and concise description of any alternative solutions or features you've 
 
 **Example usage**
 Show how you envision using this feature:
+
 ```
 > example command or interaction
 Expected output

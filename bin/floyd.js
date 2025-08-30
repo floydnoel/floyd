@@ -1,8 +1,6 @@
 #!/usr/bin/env node
 
-import { main } from '../lib/index.js';
-
-// Parse command line arguments
+// Parse command line arguments first (before imports for faster response)
 const args = process.argv.slice(2);
 
 // Handle version flag
@@ -58,8 +56,10 @@ if (nodeVersion[0] < 24) {
   process.exit(1);
 }
 
-// Start the application
-main().catch((error) => {
+// Lazy load and start the application
+import('../lib/index.js').then(({ main }) => {
+  return main();
+}).catch((error) => {
   console.error('Fatal error:', error);
   process.exit(1);
 });
