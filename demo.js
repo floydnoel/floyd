@@ -10,7 +10,7 @@
 
 import { Terminal } from './lib/terminal.js';
 import { ContextManager } from './lib/context-manager.js';
-import { FileHandler } from './lib/file-handler.js';
+// import { FileHandler } from './lib/file-handler.js'; // Not used in demo
 
 console.log('\n🚀 Floyd CLI Demo\n');
 console.log('This is a demonstration of the Floyd CLI architecture.');

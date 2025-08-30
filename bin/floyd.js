@@ -1,5 +1,8 @@
 #!/usr/bin/env node
 
+// Start performance tracking immediately
+const startTime = process.hrtime.bigint();
+
 // Parse command line arguments first (before imports for faster response)
 const args = process.argv.slice(2);
 
@@ -57,9 +60,13 @@ if (nodeVersion[0] < 24) {
 }
 
 // Lazy load and start the application
-import('../lib/index.js').then(({ main }) => {
-  return main();
-}).catch((error) => {
-  console.error('Fatal error:', error);
-  process.exit(1);
-});
+import('../lib/index.js')
+  .then(({ main }) => {
+    // Pass startup time to main
+    global.__STARTUP_TIME = startTime;
+    return main();
+  })
+  .catch((error) => {
+    console.error('Fatal error:', error);
+    process.exit(1);
+  });

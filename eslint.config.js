@@ -14,12 +14,14 @@ export default [
       globals: {
         process: 'readonly',
         setTimeout: 'readonly',
+        clearTimeout: 'readonly',
         clearInterval: 'readonly',
         setInterval: 'readonly',
         console: 'readonly',
         fetch: 'readonly',
         URL: 'readonly',
         TextDecoder: 'readonly',
+        global: 'readonly',
       },
     },
     rules: {
