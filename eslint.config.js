@@ -9,11 +9,17 @@ export default [
       prettier: prettierPlugin,
     },
     languageOptions: {
+      ecmaVersion: 2024,
+      sourceType: 'module',
       globals: {
         process: 'readonly',
         setTimeout: 'readonly',
         clearInterval: 'readonly',
         setInterval: 'readonly',
+        console: 'readonly',
+        fetch: 'readonly',
+        URL: 'readonly',
+        TextDecoder: 'readonly',
       },
     },
     rules: {
