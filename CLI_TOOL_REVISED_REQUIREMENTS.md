@@ -198,10 +198,14 @@ async function processFiles(opts) {
 
 ### Performance (No Dependency Overhead)
 
-- Startup time: < 30ms (faster without dependencies)
-- Memory usage: < 25MB baseline
-- Install size: < 5MB total
-- Dependency count: ≤ 3 total
+- **Startup time**: < 30ms cold start, < 10ms warm start
+- **Memory usage**: < 20MB idle, < 50MB active
+- **CPU usage**: < 1% idle, < 10% active typing, < 25% file operations
+- **Response time**: < 50ms keystroke latency (60+ FPS)
+- **Install size**: < 5MB total
+- **Dependency count**: ≤ 3 total
+- **Zero memory leaks** over extended sessions
+- **No perceptible lag** during interaction
 
 ### Code Quality
 

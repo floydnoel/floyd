@@ -38,9 +38,12 @@ Minimize dependencies at all costs. When a dependency is absolutely necessary, c
 #### CLI Interface
 
 - Use `readline` built-in for interactive prompts
-- Use `process.stdin/stdout` directly
+- PRESERVE all native terminal keybindings (Ctrl-A, Ctrl-E, Ctrl-K, etc.)
+- Let readline handle ALL line editing (don't use raw mode)
+- Use `process.stdin/stdout` with `terminal: true`
 - Parse args with minimal helper or manual parsing
 - NO inquirer, NO prompts, NO blessed, NO ink
+- NO custom keybinding overrides
 
 #### Process Management
 
@@ -223,10 +226,14 @@ import pc from 'picocolors';
 
 ### Performance Targets
 
-- Startup time: < 50ms
-- Memory baseline: < 30MB
-- Response time: < 100ms for simple operations
-- Zero dependencies is the goal
+- **Startup time**: < 30ms cold, < 10ms warm
+- **Memory**: < 20MB idle, < 50MB active
+- **CPU**: < 1% idle, < 10% typing, < 25% file ops
+- **Latency**: < 50ms keystroke response (60+ FPS)
+- **Frame rate**: 60+ FPS for all animations/updates
+- **Zero dependencies** is the goal
+- **No memory leaks** - stable over 24+ hour sessions
+- **Instant feedback** - no perceptible lag
 
 ### Formatting & Linting
 

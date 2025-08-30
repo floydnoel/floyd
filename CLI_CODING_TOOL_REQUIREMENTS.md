@@ -15,54 +15,59 @@ An AI-powered CLI coding assistant that runs interactively, similar to Aider and
 - **FR-003**: Support multi-line input for complex queries
 - **FR-004**: Provide command history and navigation (arrow keys)
 - **FR-005**: Support interrupt signals (Ctrl+C) for graceful task cancellation
+- **FR-006**: Preserve ALL native terminal keybindings (Ctrl-A, Ctrl-E, Ctrl-K, etc.)
+- **FR-007**: Support Emacs-style line editing (standard readline behavior)
+- **FR-008**: Maintain kill ring for Ctrl-K/Ctrl-U/Ctrl-Y operations
+- **FR-009**: Support word navigation with Alt-F/Alt-B
+- **FR-010**: Respect user's .inputrc configuration
 
 #### 1.2 Code Operations
 
-- **FR-006**: Read and analyze existing code files
-- **FR-007**: Create new files with generated code
-- **FR-008**: Modify existing files with precise edits
-- **FR-009**: Delete files when requested
-- **FR-010**: Support multiple file operations in a single request
+- **FR-011**: Read and analyze existing code files
+- **FR-012**: Create new files with generated code
+- **FR-013**: Modify existing files with precise edits
+- **FR-014**: Delete files when requested
+- **FR-015**: Support multiple file operations in a single request
 
 #### 1.3 Project Context Understanding
 
-- **FR-011**: Auto-detect project type (Node.js, Python, Java, etc.)
-- **FR-012**: Parse and understand project structure
-- **FR-013**: Read configuration files (package.json, requirements.txt, etc.)
-- **FR-014**: Maintain context across conversation sessions
-- **FR-015**: Support workspace/project switching
+- **FR-016**: Auto-detect project type (Node.js, Python, Java, etc.)
+- **FR-017**: Parse and understand project structure
+- **FR-018**: Read configuration files (package.json, requirements.txt, etc.)
+- **FR-019**: Maintain context across conversation sessions
+- **FR-020**: Support workspace/project switching
 
 #### 1.4 Version Control Integration
 
-- **FR-016**: Display git status and changes
-- **FR-017**: Create commits with generated messages
-- **FR-018**: Show diffs before applying changes
-- **FR-019**: Support branch operations
-- **FR-020**: Integrate with git history for context
+- **FR-021**: Display git status and changes
+- **FR-022**: Create commits with generated messages
+- **FR-023**: Show diffs before applying changes
+- **FR-024**: Support branch operations
+- **FR-025**: Integrate with git history for context
 
 #### 1.5 Code Analysis & Search
 
-- **FR-021**: Search codebase using regex/glob patterns
-- **FR-022**: Find symbol definitions and references
-- **FR-023**: Analyze dependencies and imports
-- **FR-024**: Detect code patterns and anti-patterns
-- **FR-025**: Generate code structure summaries
+- **FR-026**: Search codebase using regex/glob patterns
+- **FR-027**: Find symbol definitions and references
+- **FR-028**: Analyze dependencies and imports
+- **FR-029**: Detect code patterns and anti-patterns
+- **FR-030**: Generate code structure summaries
 
 #### 1.6 Testing & Validation
 
-- **FR-026**: Run tests and display results
-- **FR-027**: Generate test cases for code
-- **FR-028**: Validate code syntax before applying
-- **FR-029**: Run linters and formatters
-- **FR-030**: Execute build commands
+- **FR-031**: Run tests and display results
+- **FR-032**: Generate test cases for code
+- **FR-033**: Validate code syntax before applying
+- **FR-034**: Run linters and formatters
+- **FR-035**: Execute build commands
 
 #### 1.7 User Experience
 
-- **FR-031**: Provide clear progress indicators
-- **FR-032**: Show estimated time for operations
-- **FR-033**: Support undo/redo operations
-- **FR-034**: Offer suggestions and auto-completion
-- **FR-035**: Display helpful error messages
+- **FR-036**: Provide clear progress indicators
+- **FR-037**: Show estimated time for operations
+- **FR-038**: Support undo/redo operations
+- **FR-039**: Offer suggestions and auto-completion
+- **FR-040**: Display helpful error messages
 
 ## 2. Non-Functional Requirements
 
