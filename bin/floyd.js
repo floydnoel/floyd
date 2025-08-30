@@ -52,8 +52,8 @@ Documentation:
 
 // Check Node.js version
 const nodeVersion = process.versions.node.split('.').map(Number);
-if (nodeVersion[0] < 24) {
-  console.error(`Error: Floyd requires Node.js 24.0.0 or higher.`);
+if (nodeVersion[0] < 22) {
+  console.error(`Error: Floyd requires Node.js 22.0.0 or higher.`);
   console.error(`Current version: ${process.version}`);
   console.error(`\nPlease upgrade Node.js: https://nodejs.org`);
   process.exit(1);

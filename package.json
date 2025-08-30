@@ -34,7 +34,7 @@
   "author": "Floyd Noel III",
   "license": "MIT",
   "engines": {
-    "node": ">=24.0.0"
+    "node": ">=22.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.33.0",
@@ -44,5 +44,9 @@
     "husky": "^9.1.7",
     "lint-staged": "^16.1.5",
     "prettier": "^3.6.2"
+  },
+  "volta": {
+    "node": "24.7.0",
+    "npm": "11.5.2"
   }
 }
