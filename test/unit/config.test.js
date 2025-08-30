@@ -23,7 +23,7 @@ describe('Config', () => {
 
   test('should save and load configuration', async () => {
     // Create temp directory for testing
-    const tempDir = await mkdtemp(join(tmpdir(), 'floyd-test-'));
+    const tempDir = await mkdtemp(join(tmpdir(), 'fffloyd-test-'));
     const originalPath = Config.configPath;
     Config.configPath = join(tempDir, 'config.json');
 

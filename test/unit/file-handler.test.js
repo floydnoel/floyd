@@ -10,7 +10,7 @@ describe('FileHandler', () => {
   let handler;
 
   test.beforeEach(async () => {
-    tempDir = await mkdtemp(join(tmpdir(), 'floyd-test-'));
+    tempDir = await mkdtemp(join(tmpdir(), 'fffloyd-test-'));
     handler = new FileHandler();
     process.chdir(tempDir);
   });

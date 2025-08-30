@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Create a report to help us improve Floyd
+about: Create a report to help us improve fffloyd
 title: '[BUG] '
 labels: bug
 assignees: ''
@@ -32,7 +32,7 @@ Paste any error messages here
 
 - OS: [e.g. macOS 14.0, Ubuntu 22.04, Windows 11]
 - Node.js version: [e.g. 24.0.0]
-- Floyd version: [e.g. 1.0.0]
+- fffloyd version: [e.g. 1.0.0]
 - Model being used: [e.g. claude-3.5-sonnet]
 
 **Additional context**

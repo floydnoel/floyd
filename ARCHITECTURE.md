@@ -1,8 +1,8 @@
-# Floyd CLI - System Architecture
+# fffloyd CLI - System Architecture
 
 ## Overview
 
-Floyd follows a modular, event-driven architecture built on pure Node.js with minimal external dependencies. The system prioritizes performance, maintainability, and user experience.
+fffloyd follows a modular, event-driven architecture built on pure Node.js with minimal external dependencies. The system prioritizes performance, maintainability, and user experience.
 
 ## System Architecture Diagram
 
@@ -377,7 +377,7 @@ import assert from 'node:assert/strict';
 ### Package Structure
 
 ```
-floyd-cli/
+fffloyd/
 ├── bin/
 │   └── floyd          # Executable entry point
 ├── lib/               # Core modules

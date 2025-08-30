@@ -1,6 +1,6 @@
-# Contributing to Floyd CLI
+# Contributing to fffloyd CLI
 
-Thank you for your interest in contributing to Floyd! This guide will help you get started.
+Thank you for your interest in contributing to fffloyd! This guide will help you get started.
 
 ## Development Setup
 
@@ -15,8 +15,8 @@ Thank you for your interest in contributing to Floyd! This guide will help you g
 
 ```bash
 # Fork and clone the repository
-git clone https://github.com/YOUR_USERNAME/floyd.git
-cd floyd
+git clone https://github.com/YOUR_USERNAME/fffloyd.git
+cd fffloyd
 
 # Install dependencies (minimal)
 npm install
@@ -144,7 +144,7 @@ assert.ok(duration < 100, `Operation took ${duration}ms`);
 ### File Organization
 
 ```
-floyd/
+fffloyd/
 ├── lib/           # Core modules
 ├── test/          # Test files
 ├── docs/          # Documentation
@@ -277,7 +277,7 @@ What should happen
 
 - OS: [e.g., macOS 14.0]
 - Node.js: [e.g., 24.0.0]
-- Floyd version: [e.g., 1.0.0]
+- fffloyd version: [e.g., 1.0.0]
 
 **Additional Context**
 Any other relevant information
@@ -379,7 +379,7 @@ npm run format
 
 - Open an issue for bugs/features
 - Start a discussion for questions
-- Email: floyd@example.com (for security issues)
+- Email: fffloyd@example.com (for security issues)
 
 ## Recognition
 

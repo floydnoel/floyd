@@ -1,4 +1,4 @@
-# Floyd CLI - Deployment & Distribution
+# fffloyd CLI - Deployment & Distribution
 
 ## Release Strategy
 
@@ -32,12 +32,12 @@ git push origin main --tags
 
 ```json
 {
-  "name": "floyd",
+  "name": "fffloyd",
   "version": "1.0.0",
   "description": "AI-powered coding assistant CLI",
   "bin": {
-    "floyd": "./bin/floyd",
-    "f": "./bin/floyd"
+    "fffloyd": "./bin/fffloyd",
+    "f": "./bin/fffloyd"
   },
   "files": ["bin/", "lib/", "README.md", "LICENSE"],
   "publishConfig": {
@@ -52,10 +52,10 @@ git push origin main --tags
 #### Formula Template
 
 ```ruby
-class Floyd < Formula
+class fffloyd < Formula
   desc "AI-powered coding assistant CLI"
-  homepage "https://floyd.dev"
-  url "https://registry.npmjs.org/floyd/-/floyd-1.0.0.tgz"
+  homepage "https://fffloyd.dev"
+  url "https://registry.npmjs.org/fffloyd/-/fffloyd-1.0.0.tgz"
   sha256 "HASH_HERE"
   license "MIT"
 
@@ -67,7 +67,7 @@ class Floyd < Formula
   end
 
   test do
-    system "#{bin}/floyd", "--version"
+    system "#{bin}/fffloyd", "--version"
   end
 end
 ```
@@ -75,8 +75,8 @@ end
 #### Installation
 
 ```bash
-brew tap floydnoel/floyd
-brew install floyd
+brew tap floydnoel/fffloyd
+brew install fffloyd
 ```
 
 ### 3. Direct Installation Script
@@ -84,7 +84,7 @@ brew install floyd
 #### One-Line Installer
 
 ```bash
-curl -fsSL https://floyd.dev/install.sh | sh
+curl -fsSL https://fffloyd.dev/install.sh | sh
 ```
 
 #### install.sh Script
@@ -111,16 +111,16 @@ if [ "$(printf '%s\n' "$REQUIRED_VERSION" "$NODE_VERSION" | sort -V | head -n1)"
   exit 1
 fi
 
-# Install Floyd
-echo "Installing Floyd..."
-npm install -g floyd
+# Install fffloyd
+echo "Installing fffloyd..."
+npm install -g fffloyd
 
 # Create config directory
-mkdir -p ~/.floyd
-chmod 700 ~/.floyd
+mkdir -p ~/.fffloyd
+chmod 700 ~/.fffloyd
 
-echo "✅ Floyd installed successfully!"
-echo "Run 'floyd' to get started"
+echo "✅ fffloyd installed successfully!"
+echo "Run 'fffloyd' to get started"
 ```
 
 ### 4. Docker Image (Optional)
@@ -128,17 +128,17 @@ echo "Run 'floyd' to get started"
 ```dockerfile
 FROM node:24-alpine
 
-RUN npm install -g floyd
+RUN npm install -g fffloyd
 
 WORKDIR /workspace
 
-ENTRYPOINT ["floyd"]
+ENTRYPOINT ["fffloyd"]
 ```
 
 Usage:
 
 ```bash
-docker run -it -v $(pwd):/workspace floydcli/floyd
+docker run -it -v $(pwd):/workspace fffloyd/fffloyd
 ```
 
 ## Continuous Deployment
@@ -202,7 +202,7 @@ jobs:
 export class Updater {
   async checkForUpdates() {
     try {
-      const response = await fetch('https://registry.npmjs.org/floyd/latest');
+      const response = await fetch('https://registry.npmjs.org/fffloyd/latest');
       const data = await response.json();
       const latestVersion = data.version;
       const currentVersion = packageJson.version;
@@ -223,7 +223,7 @@ export class Updater {
   async notifyUser(update) {
     console.log(`\n📦 New version available: ${update.latest}`);
     console.log(`   Current version: ${update.current}`);
-    console.log(`   Run 'npm update -g floyd' to update\n`);
+    console.log(`   Run 'npm update -g fffloyd' to update\n`);
   }
 }
 ```
@@ -243,13 +243,13 @@ export class Updater {
 {
   "version": "1.0.0",
   "description": "AI-powered coding assistant",
-  "homepage": "https://floyd.dev",
+  "homepage": "https://fffloyd.dev",
   "license": "MIT",
   "depends": "nodejs",
-  "url": "https://registry.npmjs.org/floyd/-/floyd-1.0.0.tgz",
+  "url": "https://registry.npmjs.org/fffloyd/-/fffloyd-1.0.0.tgz",
   "hash": "sha256:HASH_HERE",
   "installer": {
-    "script": "npm install -g floyd"
+    "script": "npm install -g fffloyd"
   }
 }
 ```
@@ -259,17 +259,17 @@ export class Updater {
 #### Snap Package
 
 ```yaml
-name: floyd
+name: fffloyd
 version: '1.0.0'
 summary: AI-powered coding assistant CLI
 description: |
-  Floyd helps you write code through natural language
+  fffloyd helps you write code through natural language
 
 base: core22
 confinement: classic
 
 parts:
-  floyd:
+  fffloyd:
     plugin: npm
     source: .
     npm-node-version: '24'
@@ -279,18 +279,18 @@ parts:
 
 ```bash
 # PKGBUILD
-pkgname=floyd
+pkgname=fffloyd
 pkgver=1.0.0
 pkgrel=1
 pkgdesc="AI-powered coding assistant CLI"
 arch=('any')
-url="https://floyd.dev"
+url="https://fffloyd.dev"
 license=('MIT')
 depends=('nodejs>=24')
-source=("https://registry.npmjs.org/floyd/-/floyd-${pkgver}.tgz")
+source=("https://registry.npmjs.org/fffloyd/-/fffloyd-${pkgver}.tgz")
 
 package() {
-  npm install -g --prefix "${pkgdir}/usr" floyd
+  npm install -g --prefix "${pkgdir}/usr" fffloyd
 }
 ```
 
@@ -353,10 +353,10 @@ const analytics = {
 
 ```bash
 # Unpublish broken version
-npm unpublish floyd@1.0.1
+npm unpublish fffloyd@1.0.1
 
 # Tag previous version as latest
-npm dist-tag add floyd@1.0.0 latest
+npm dist-tag add fffloyd@1.0.0 latest
 
 # Notify users
 # Auto-update will pull correct version
@@ -369,7 +369,7 @@ npm dist-tag add floyd@1.0.0 latest
 npm publish --tag canary
 
 # Users can test with
-npm install -g floyd@canary
+npm install -g fffloyd@canary
 ```
 
 ## Support Channels
@@ -378,20 +378,20 @@ npm install -g floyd@canary
 
 - GitHub Issues
 - Discord community
-- Stack Overflow tag: `floyd-cli`
+- Stack Overflow tag: `fffloyd`
 
 ### Quick Fixes
 
 ```bash
 # Clean install
-npm uninstall -g floyd
+npm uninstall -g fffloyd
 npm cache clean --force
-npm install -g floyd
+npm install -g fffloyd
 
 # Permission issues
-sudo npm install -g floyd --unsafe-perm
+sudo npm install -g fffloyd --unsafe-perm
 
 # Behind proxy
 npm config set proxy http://proxy:8080
-npm install -g floyd
+npm install -g fffloyd
 ```

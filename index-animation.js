@@ -5,7 +5,7 @@ import figlet from 'figlet';
 
 const screen = blessed.screen({
   smartCSR: true,
-  title: 'FLOYD',
+  title: 'fffloyd',
   fullUnicode: true,
 });
 
@@ -60,7 +60,7 @@ const generateAsciiArt = (text, font, callback) => {
     },
     (err, data) => {
       if (err) {
-        callback('FLOYD');
+        callback('fffloyd');
         return;
       }
       callback(data);
@@ -148,7 +148,7 @@ const applySizeEffect = (text) => {
 };
 
 const updateDisplay = () => {
-  generateAsciiArt('FLOYD', fonts[currentFontIndex], (asciiArt) => {
+  generateAsciiArt('fffloyd', fonts[currentFontIndex], (asciiArt) => {
     let processedText = asciiArt;
     processedText = applySizeEffect(processedText);
     processedText = applyWaveEffect(processedText);

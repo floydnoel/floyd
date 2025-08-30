@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an idea for Floyd
+about: Suggest an idea for fffloyd
 title: '[FEATURE] '
 labels: enhancement
 assignees: ''

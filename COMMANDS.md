@@ -1,8 +1,8 @@
-# Floyd CLI - Command Reference
+# fffloyd CLI - Command Reference
 
 ## Primary Interface: Natural Language
 
-Floyd is designed to understand natural language requests. Simply describe what you want to build:
+fffloyd is designed to understand natural language requests. Simply describe what you want to build:
 
 ```
 > "create a React component for user profile with avatar and bio"
@@ -123,7 +123,7 @@ List current working directories.
 
 #### `/config` (alias: `/settings`)
 
-Configure Floyd settings.
+Configure fffloyd settings.
 
 ```
 /config             # Show current configuration
@@ -181,13 +181,13 @@ Show usage tips.
 Show version information.
 
 ```
-/version         # Show Floyd version
+/version         # Show fffloyd version
 /version --check # Check for updates
 ```
 
 #### `/exit` (aliases: `/quit`, `/q`)
 
-Exit Floyd.
+Exit fffloyd.
 
 ```
 /exit         # Graceful exit
@@ -207,7 +207,7 @@ These work without the slash prefix:
 
 ### Context Awareness
 
-Floyd automatically:
+fffloyd automatically:
 
 - Tracks which files are being discussed
 - Maintains symbol tables for code understanding
@@ -230,16 +230,16 @@ Single-letter aliases for frequent commands:
 
 ```
 > "create a new React component for user settings"
-[Floyd creates UserSettings.jsx]
+[fffloyd creates UserSettings.jsx]
 
 > "add a form with email and password fields"
-[Floyd adds form to component]
+[fffloyd adds form to component]
 
 > /files
 [Shows: UserSettings.jsx (modified)]
 
 > "add validation for the email field"
-[Floyd adds validation logic]
+[fffloyd adds validation logic]
 
 > /context
 [Shows context is 35% full]
@@ -255,14 +255,14 @@ Single-letter aliases for frequent commands:
 [Compresses history, frees up 60% context]
 
 > "now let's add the profile update feature"
-[Floyd continues with plenty of context available]
+[fffloyd continues with plenty of context available]
 ```
 
 ### Experimenting Safely
 
 ```
 > "refactor this to use hooks instead of classes"
-[Floyd refactors the component]
+[fffloyd refactors the component]
 
 > "actually, that's not quite right"
 
@@ -270,7 +270,7 @@ Single-letter aliases for frequent commands:
 [Reverts to previous version]
 
 > "let's try a different approach..."
-[Floyd tries alternative implementation]
+[fffloyd tries alternative implementation]
 ```
 
 ### Tracking Costs
@@ -289,18 +289,18 @@ Cache hits: 12 (saved $0.15)
 
 ## Important Notes
 
-### What Floyd Does NOT Do
+### What fffloyd Does NOT Do
 
-Floyd is an assistant, not an automation tool. It does NOT:
+fffloyd is an assistant, not an automation tool. It does NOT:
 
 - Run git commands (you control version control)
 - Execute tests (you run your test suite)
 - Run build commands (you control builds)
 - Deploy code (you handle deployment)
 
-### What Floyd DOES Do
+### What fffloyd DOES Do
 
-Floyd helps you:
+fffloyd helps you:
 
 - Write code through natural language
 - Understand existing code
@@ -314,12 +314,12 @@ Floyd helps you:
 1. **Use natural language for coding tasks** - It's more flexible than commands
 2. **Monitor context usage** - Use `/context` regularly in long sessions
 3. **Compress when needed** - Use `/compact` to continue long tasks
-4. **Preview before applying** - Floyd shows changes before making them
+4. **Preview before applying** - fffloyd shows changes before making them
 5. **Use undo fearlessly** - Experiment knowing you can always revert
 
 ## Keyboard Shortcuts
 
-Floyd preserves all standard terminal keybindings:
+fffloyd preserves all standard terminal keybindings:
 
 - **Ctrl-A** - Beginning of line
 - **Ctrl-E** - End of line

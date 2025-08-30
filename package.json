@@ -5,11 +5,11 @@
   "main": "lib/index.js",
   "type": "module",
   "bin": {
-    "floyd": "./bin/floyd.js",
-    "f": "./bin/floyd.js"
+    "fffloyd": "./bin/fffloyd.js",
+    "f": "./bin/fffloyd.js"
   },
   "scripts": {
-    "start": "node bin/floyd.js",
+    "start": "node bin/fffloyd.js",
     "test": "node --test",
     "test:watch": "node --test --watch",
     "lint": "eslint .",

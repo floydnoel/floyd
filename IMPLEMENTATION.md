@@ -1,4 +1,4 @@
-# Floyd CLI - Implementation Guide
+# fffloyd CLI - Implementation Guide
 
 ## Development Environment
 
@@ -31,7 +31,7 @@ npm test
 ### Directory Structure
 
 ```
-floyd/
+fffloyd/
 ├── bin/
 │   └── floyd              # Executable entry point
 ├── lib/
@@ -76,7 +76,7 @@ async function main() {
 
     // Validate API key
     if (!config.apiKey || config.apiKey.includes('*')) {
-      console.error('⚠️  Invalid API key. Run: floyd --configure');
+      console.error('⚠️  Invalid API key. Run: fffloyd --configure');
       process.exit(1);
     }
 
@@ -84,7 +84,7 @@ async function main() {
     const cli = new CLI(config);
     await cli.start();
   } catch (error) {
-    console.error('Failed to start Floyd:', error.message);
+    console.error('Failed to start fffloyd:', error.message);
     process.exit(1);
   }
 }
@@ -268,8 +268,8 @@ export class AIHandler {
         headers: {
           Authorization: `Bearer ${this.apiKey}`,
           'Content-Type': 'application/json',
-          'HTTP-Referer': 'https://github.com/floydnoel/floyd',
-          'X-Title': 'Floyd CLI',
+          'HTTP-Referer': 'https://github.com/floydnoel/fffloyd',
+          'X-Title': 'fffloyd CLI',
         },
         body: JSON.stringify({
           model: this.model,
@@ -591,12 +591,12 @@ export class UndoManager {
 
 ```json
 {
-  "name": "floyd-cli",
+  "name": "fffloyd",
   "version": "1.0.0",
   "description": "AI-powered coding assistant CLI",
   "type": "module",
   "bin": {
-    "floyd": "./bin/floyd"
+    "fffloyd": "./bin/fffloyd"
   },
   "engines": {
     "node": ">=24.0.0",
@@ -732,7 +732,7 @@ export class Setup {
       createdAt: new Date().toISOString(),
     });
 
-    console.log('\n✓ Floyd is ready to use!\n');
+    console.log('\n✓ fffloyd is ready to use!\n');
     console.log('Quick tips:');
     console.log('• Just type naturally: "create a React component"');
     console.log('• Use /help to see available commands');
@@ -742,9 +742,9 @@ export class Setup {
   }
 
   async welcome() {
-    console.log('Welcome to Floyd! 🚀');
+    console.log('Welcome to fffloyd! 🚀');
     console.log('Your AI-powered coding assistant.\n');
-    console.log('I notice this is your first time using Floyd.');
+    console.log('I notice this is your first time using fffloyd.');
     console.log("Let's get you set up in under a minute.\n");
 
     await this.rl.question('Press Enter to continue...');
@@ -752,7 +752,7 @@ export class Setup {
 
   async getApiKey() {
     console.log('\n' + '═'.repeat(60));
-    console.log("\nTo use Floyd, you'll need an OpenRouter API key.");
+    console.log("\nTo use fffloyd, you'll need an OpenRouter API key.");
     console.log('This gives you access to 100+ AI models.\n');
     console.log('═'.repeat(60) + '\n');
 
@@ -881,19 +881,19 @@ import { join } from 'path';
 
 export class SecureConfig {
   static async loadApiKey() {
-    const configPath = join(homedir(), '.floyd', 'config.json');
+    const configPath = join(homedir(), '.fffloyd', 'config.json');
     const config = await readFile(configPath, 'utf8');
     const parsed = JSON.parse(config);
 
     if (!parsed.apiKey) {
-      throw new Error('API key not configured. Run: floyd --configure');
+      throw new Error('API key not configured. Run: fffloyd --configure');
     }
 
     return parsed.apiKey;
   }
 
   static async saveApiKey(apiKey) {
-    const configDir = join(homedir(), '.floyd');
+    const configDir = join(homedir(), '.fffloyd');
     await mkdir(configDir, { recursive: true });
 
     const configPath = join(configDir, 'config.json');
@@ -958,8 +958,8 @@ git push --tags
 
 ```bash
 # Global installation
-npm install -g floyd-cli
+npm install -g fffloyd
 
 # Or use npx
-npx floyd-cli
+npx fffloyd
 ```

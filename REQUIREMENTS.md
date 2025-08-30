@@ -1,4 +1,4 @@
-# Floyd CLI - Requirements Specification
+# fffloyd CLI - Requirements Specification
 
 ## 1. Functional Requirements
 

@@ -1,12 +1,12 @@
-# Floyd CLI - Security Documentation
+# fffloyd CLI - Security Documentation
 
 ## Security Philosophy
 
-Floyd is designed with security as a core principle. We follow the principle of least privilege and defense in depth.
+fffloyd is designed with security as a core principle. We follow the principle of least privilege and defense in depth.
 
 ## Executive Summary
 
-Floyd CLI implements directory containment to restrict file operations to the working directory where it's invoked. While core security features are in place, there are known limitations that users should be aware of:
+fffloyd CLI implements directory containment to restrict file operations to the working directory where it's invoked. While core security features are in place, there are known limitations that users should be aware of:
 
 ### ✅ Current Security Features
 
@@ -30,10 +30,10 @@ See "Known Issues" section for detailed mitigations.
 
 ### Storage
 
-- **Location**: `~/.floyd/config.json` in user home directory
+- **Location**: `~/.fffloyd/config.json` in user home directory
 - **Permissions**: 600 (read/write for owner only)
-- **Directory Permissions**: 700 for `~/.floyd/`
-- **Never Committed**: `.floyd/` added to global gitignore
+- **Directory Permissions**: 700 for `~/.fffloyd/`
+- **Never Committed**: `.fffloyd/` added to global gitignore
 
 ### Protection Mechanisms
 
@@ -41,7 +41,7 @@ See "Known Issues" section for detailed mitigations.
 // lib/secure-config.js
 export class SecureConfig {
   static async save(config) {
-    const configDir = join(homedir(), '.floyd');
+    const configDir = join(homedir(), '.fffloyd');
     const configPath = join(configDir, 'config.json');
 
     // Secure directory
@@ -65,8 +65,8 @@ export class SecureConfig {
 
 For CI/CD and automated environments:
 
-- `FLOYD_API_KEY` - Override config file
-- `FLOYD_CONFIG_PATH` - Custom config location
+- `FFFLOYD_API_KEY` - Override config file
+- `FFFLOYD_CONFIG_PATH` - Custom config location
 - Never log environment variables
 
 ## File System Security
@@ -177,7 +177,7 @@ global.fetch = async (url, ...args) => {
 const headers = {
   Authorization: `Bearer ${apiKey}`,
   'Content-Type': 'application/json',
-  'User-Agent': 'Floyd-CLI/1.0.0',
+  'User-Agent': 'fffloyd/1.0.0',
   // Never send sensitive data in headers
 };
 ```
@@ -255,7 +255,7 @@ function validateCommand(cmd) {
 
 ## Data Privacy
 
-### What Floyd Never Does
+### What fffloyd Never Does
 
 - ❌ Never sends code to third parties without consent
 - ❌ Never stores API responses permanently
@@ -263,7 +263,7 @@ function validateCommand(cmd) {
 - ❌ Never shares usage data without opt-in
 - ❌ Never executes code without user approval
 
-### What Floyd Does
+### What fffloyd Does
 
 - ✅ All AI requests go directly to OpenRouter
 - ✅ Temporary caching in memory only
@@ -321,7 +321,7 @@ try {
 If you discover a security vulnerability:
 
 1. **DO NOT** create a public GitHub issue
-2. Email security@floyd.dev with:
+2. Email security@fffloyd.dev with:
    - Description of the vulnerability
    - Steps to reproduce
    - Potential impact
@@ -367,7 +367,7 @@ We will respond within 48 hours and work on a fix.
 
 ### Security Boundaries
 
-- Floyd runs with user privileges only
+- fffloyd runs with user privileges only
 - No elevated permissions required
 - Isolated configuration per user
 - No network services exposed
@@ -406,6 +406,6 @@ We will respond within 48 hours and work on a fix.
 
 ## Security Contact
 
-**Email**: security@floyd.dev
+**Email**: security@fffloyd.dev
 **Response Time**: Within 48 hours
-**PGP Key**: Available at https://floyd.dev/security.asc
+**PGP Key**: Available at https://fffloyd.dev/security.asc

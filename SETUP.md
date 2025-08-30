@@ -1,10 +1,10 @@
-# Floyd CLI - Setup & Authentication Flow
+# fffloyd CLI - Setup & Authentication Flow
 
 ## First-Time Setup Flow
 
 ### 1. Initial Launch Detection
 
-When Floyd is launched for the first time, it checks for existing configuration:
+When fffloyd is launched for the first time, it checks for existing configuration:
 
 ```javascript
 // lib/config.js
@@ -13,7 +13,7 @@ import { join } from 'path';
 import { readFile, writeFile, mkdir } from 'fs/promises';
 
 export class Config {
-  static configPath = join(homedir(), '.floyd', 'config.json');
+  static configPath = join(homedir(), '.fffloyd', 'config.json');
 
   static async exists() {
     try {
@@ -29,12 +29,12 @@ export class Config {
 ### 2. Welcome & Onboarding Flow
 
 ```
-$ floyd
+$ f
 
-Welcome to Floyd! 🚀
+Welcome to fffloyd! 🚀
 Your AI-powered coding assistant.
 
-I notice this is your first time using Floyd.
+I notice this is your first time using fffloyd.
 Let's get you set up in under a minute.
 
 Press Enter to continue or Ctrl-C to exit...
@@ -45,7 +45,7 @@ Press Enter to continue or Ctrl-C to exit...
 ```
 ═══════════════════════════════════════════════════════════════
 
-To use Floyd, you'll need an OpenRouter API key.
+To use fffloyd, you'll need an OpenRouter API key.
 This gives you access to 100+ AI models including:
 • Claude 3.5 Sonnet
 • GPT-4 Turbo
@@ -106,7 +106,7 @@ Theme (dark/light/auto) [auto]: dark
 ```
 ═══════════════════════════════════════════════════════════════
 
-✓ Floyd is ready to use!
+✓ fffloyd is ready to use!
 
 Quick tips:
 • Just type naturally: "create a React component for user login"
@@ -124,9 +124,9 @@ Let's start coding! What would you like to build?
 ### Normal Startup (Configured)
 
 ```
-$ floyd
+$ fffloyd
 
-Floyd v1.0.0 | claude-3.5-sonnet | Session #42
+fffloyd v1.0.0 | claude-3.5-sonnet | Session #42
 
 >
 ```
@@ -134,9 +134,9 @@ Floyd v1.0.0 | claude-3.5-sonnet | Session #42
 ### Quick Model Switch on Launch
 
 ```
-$ floyd --model gpt-4-turbo
+$ fffloyd --model gpt-4-turbo
 
-Floyd v1.0.0 | gpt-4-turbo | Session #43
+fffloyd v1.0.0 | gpt-4-turbo | Session #43
 
 >
 ```
@@ -145,7 +145,7 @@ Floyd v1.0.0 | gpt-4-turbo | Session #43
 
 ### Config File Structure
 
-Location: `~/.floyd/config.json`
+Location: `~/.fffloyd/config.json`
 
 ```json
 {
@@ -179,7 +179,7 @@ import crypto from 'crypto';
 
 export class SecureConfig {
   static async save(config) {
-    const configPath = join(homedir(), '.floyd', 'config.json');
+    const configPath = join(homedir(), '.fffloyd', 'config.json');
 
     // Ensure directory exists with proper permissions
     await mkdir(dirname(configPath), { recursive: true, mode: 0o700 });
@@ -226,10 +226,10 @@ Enter new API key (or Enter to keep current): sk-or-v1-xyz...
 ```
 > /config --reset
 
-This will delete all Floyd settings and data.
+This will delete all fffloyd settings and data.
 Are you sure? (y/N): y
 
-✓ Configuration reset. Run 'floyd' to set up again.
+✓ Configuration reset. Run 'fffloyd' to set up again.
 ```
 
 ### Export/Import Configuration
@@ -237,10 +237,10 @@ Are you sure? (y/N): y
 ```
 > /config --export
 
-✓ Configuration exported to: floyd-config-2024-08-30.json
+✓ Configuration exported to: fffloyd-config-2024-08-30.json
   (API key excluded for security)
 
-> /config --import floyd-config.json
+> /config --import fffloyd-config.json
 
 ✓ Configuration imported
   Note: API key must be set separately with /config apikey
@@ -252,16 +252,16 @@ For CI/CD or automated environments:
 
 ```bash
 # Override API key
-export FLOYD_API_KEY="sk-or-v1-..."
+export FFFLOYD_API_KEY="sk-or-v1-..."
 
 # Override model
-export FLOYD_MODEL="gpt-4-turbo"
+export FFFLOYD_MODEL="gpt-4-turbo"
 
 # Override config path
-export FLOYD_CONFIG_PATH="/custom/path/config.json"
+export FFFLOYD_CONFIG_PATH="/custom/path/config.json"
 
 # Run with overrides
-floyd
+f
 ```
 
 ## Error Handling
@@ -303,7 +303,7 @@ Estimated cost for this request: $0.02
 
 ## Security Best Practices
 
-1. **Never commit config files** - `.floyd/` is automatically added to .gitignore
+1. **Never commit config files** - `.fffloyd/` is automatically added to .gitignore
 2. **Use environment variables** in CI/CD pipelines
 3. **Rotate API keys** regularly
 4. **Monitor usage** with `/cost` command
@@ -315,28 +315,28 @@ For automated deployment:
 
 ```bash
 #!/bin/bash
-# setup-floyd.sh
+# setup-fffloyd.sh
 
-# Install Floyd
-npm install -g floyd
+# Install fffloyd
+npm install -g fffloyd
 
 # Create config directory
-mkdir -p ~/.floyd
+mkdir -p ~/.fffloyd
 
 # Create config from environment
-cat > ~/.floyd/config.json << EOF
+cat > ~/.fffloyd/config.json << EOF
 {
-  "apiKey": "${FLOYD_API_KEY}",
-  "defaultModel": "${FLOYD_MODEL:-anthropic/claude-3.5-sonnet}",
-  "theme": "${FLOYD_THEME:-auto}"
+  "apiKey": "${FFFLOYD_API_KEY}",
+  "defaultModel": "${FFFLOYD_MODEL:-anthropic/claude-3.5-sonnet}",
+  "theme": "${FFFLOYD_THEME:-auto}"
 }
 EOF
 
 # Set proper permissions
-chmod 700 ~/.floyd
-chmod 600 ~/.floyd/config.json
+chmod 700 ~/.fffloyd
+chmod 600 ~/.fffloyd/config.json
 
-echo "✓ Floyd configured successfully"
+echo "✓ fffloyd configured successfully"
 ```
 
 ## Troubleshooting
@@ -344,29 +344,29 @@ echo "✓ Floyd configured successfully"
 ### Can't Find Config
 
 ```
-> floyd --doctor
+> fffloyd --doctor
 
-Checking Floyd configuration...
-❌ No configuration found at: ~/.floyd/config.json
+Checking fffloyd configuration...
+❌ No configuration found at: ~/.fffloyd/config.json
 
-Run 'floyd' to start setup wizard.
+Run 'fffloyd' to start setup wizard.
 ```
 
 ### Permission Issues
 
 ```
-> floyd
+> fffloyd
 
 ⚠️ Cannot read configuration (Permission denied)
 
 Fix with:
-chmod 600 ~/.floyd/config.json
+chmod 600 ~/.fffloyd/config.json
 ```
 
 ### API Connection Issues
 
 ```
-> floyd --test-connection
+> fffloyd --test-connection
 
 Testing OpenRouter API connection...
 ❌ Connection failed: ETIMEDOUT

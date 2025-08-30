@@ -126,7 +126,7 @@ Confirm write? (y/n/preview): _
 
 ```
 [▶️ Running: npm test]
-├─ Working directory: /Users/floyd/project
+├─ Working directory: /Users/foo/project
 ├─ Status: Running...
 ├─ Output:
 │   PASS  src/utils/validator.test.js

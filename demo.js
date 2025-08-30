@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 
 /**
- * Floyd CLI Demo Script
+ * fffloyd CLI Demo Script
  *
- * This demonstrates the Floyd CLI architecture without requiring
+ * This demonstrates the fffloyd CLI architecture without requiring
  * an actual OpenRouter API key. It showcases the zero-dependency
  * approach and the modular structure.
  */
@@ -12,8 +12,8 @@ import { Terminal } from './lib/terminal.js';
 import { ContextManager } from './lib/context-manager.js';
 // import { FileHandler } from './lib/file-handler.js'; // Not used in demo
 
-console.log('\n🚀 Floyd CLI Demo\n');
-console.log('This is a demonstration of the Floyd CLI architecture.');
+console.log('\n🚀 fffloyd CLI Demo\n');
+console.log('This is a demonstration of the fffloyd CLI architecture.');
 console.log('The actual CLI requires an OpenRouter API key to function.\n');
 
 // Demonstrate Terminal capabilities
@@ -54,7 +54,7 @@ const commands = [
   '/save - Save conversation',
   '/load - Load conversation',
   '/clear - Clear screen',
-  '/exit - Exit Floyd',
+  '/exit - Exit fffloyd',
 ];
 commands.forEach((cmd) => console.log(`  ${cmd}`));
 
@@ -68,11 +68,11 @@ console.log('✅ Atomic file operations');
 console.log('✅ Cost tracking');
 console.log('✅ 60+ FPS terminal rendering\n');
 
-console.log(terminal.formatInfo('To use Floyd, install it globally:'));
+console.log(terminal.formatInfo('To use fffloyd, install it globally:'));
 console.log(terminal.formatCode('npm install -g fffloyd\n'));
 
 console.log(terminal.formatInfo('Then run:'));
-console.log(terminal.formatCode('floyd\n'));
+console.log(terminal.formatCode('f\n'));
 
 console.log('For more information, see the documentation in the project repository.');
 console.log('https://github.com/floydnoel/floyd\n');

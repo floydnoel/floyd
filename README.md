@@ -1,8 +1,8 @@
-# Floyd CLI - AI-Powered Coding Assistant
+# fffloyd CLI - AI-Powered Coding Assistant
 
 ## Overview
 
-Floyd is a high-performance, minimal-dependency CLI tool that helps developers write code through natural language interactions. Built with pure Node.js 24 and designed to preserve the native terminal experience while providing powerful AI assistance through OpenRouter's unified API.
+fffloyd is a high-performance, minimal-dependency CLI tool that helps developers write code through natural language interactions. Built with pure Node.js 24 and designed to preserve the native terminal experience while providing powerful AI assistance through OpenRouter's unified API.
 
 ## Core Philosophy
 
@@ -16,10 +16,10 @@ Floyd is a high-performance, minimal-dependency CLI tool that helps developers w
 
 ```bash
 # Install (requires Node.js 22+)
-npm install -g floyd
+npm install -g fffloyd
 
 # Start the CLI
-floyd # or f
+f
 
 # Start coding with natural language
 > "create a React component for user settings"
@@ -60,12 +60,12 @@ floyd # or f
 
 ## Commands
 
-Floyd primarily uses natural language, with slash commands for CLI management:
+fffloyd primarily uses natural language, with slash commands for CLI management:
 
 ### Essential Commands
 
 - `/help` - Show help
-- `/exit` - Exit Floyd
+- `/exit` - Exit fffloyd
 - `/clear` - Clear conversation history
 - `/context` - View context usage
 - `/compact` - Compress conversation intelligently
@@ -94,7 +94,7 @@ See [COMMANDS.md](COMMANDS.md) for full command reference.
 ## Project Structure
 
 ```
-floyd/
+fffloyd/
 ├── index.js              # Entry point
 ├── lib/
 │   ├── cli.js           # CLI loop and readline interface
@@ -129,5 +129,5 @@ MIT
 
 ## Support
 
-- GitHub Issues: [github.com/floydnoel/floyd](https://github.com/floydnoel/floyd)
-- Documentation: [docs.floyd.dev](https://docs.floyd.dev)
+- GitHub Issues: [github.com/fffloydnoel/fffloyd](https://github.com/floydnoel/fffloyd)
+- Documentation: [docs.fffloyd.dev](https://docs.fffloyd.dev)

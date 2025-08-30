@@ -1,8 +1,8 @@
-# Floyd CLI - Testing Strategy
+# fffloyd CLI - Testing Strategy
 
 ## Testing Philosophy
 
-Floyd uses Node.js's built-in test runner (stable in v24) exclusively. No external testing frameworks are needed or desired. Tests should be fast, focused, and maintainable.
+fffloyd uses Node.js's built-in test runner (stable in v24) exclusively. No external testing frameworks are needed or desired. Tests should be fast, focused, and maintainable.
 
 ## Test Structure
 
@@ -219,7 +219,7 @@ describe('FileManager', () => {
   let files;
 
   before(async () => {
-    tempDir = await mkdtemp(join(tmpdir(), 'floyd-test-'));
+    tempDir = await mkdtemp(join(tmpdir(), 'fffloyd-test-'));
     files = new FileManager();
   });
 
@@ -433,7 +433,7 @@ export class MockAIProvider {
 
 ```javascript
 export async function createTestEnvironment() {
-  const tempDir = await mkdtemp(join(tmpdir(), 'floyd-test-'));
+  const tempDir = await mkdtemp(join(tmpdir(), 'fffloyd-test-'));
 
   return {
     tempDir,
