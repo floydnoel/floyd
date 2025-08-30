@@ -20,11 +20,11 @@ if (args.includes('--version') || args.includes('-v')) {
 // Handle help flag
 if (args.includes('--help') || args.includes('-h')) {
   console.log(`
-Floyd - AI-powered coding assistant CLI
+fffloyd - AI-powered coding assistant CLI
 
 Usage:
-  floyd [options]
-  f [options]        (shorthand)
+  fffloyd [options]
+  f [options]         (shorthand)
 
 Options:
   -v, --version      Show version
@@ -38,10 +38,10 @@ Commands (in app):
   /context           Show context usage
   /cost              Show session cost
   /undo              Undo last file operation
-  /exit              Exit Floyd
+  /exit              Exit fffloyd
 
 Examples:
-  floyd              Start Floyd with default settings
+  fffloyd            Start fffloyd with default settings
   floyd --model gpt-4-turbo   Start with GPT-4 Turbo
 
 Documentation:
@@ -53,7 +53,7 @@ Documentation:
 // Check Node.js version
 const nodeVersion = process.versions.node.split('.').map(Number);
 if (nodeVersion[0] < 22) {
-  console.error(`Error: Floyd requires Node.js 22.0.0 or higher.`);
+  console.error(`Error: fffloyd requires Node.js 22.0.0 or higher.`);
   console.error(`Current version: ${process.version}`);
   console.error(`\nPlease upgrade Node.js: https://nodejs.org`);
   process.exit(1);

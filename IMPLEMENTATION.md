@@ -14,7 +14,7 @@
 ```bash
 # Clone repository
 git clone https://github.com/floydnoel/floyd.git
-cd floyd
+cd fffloyd
 
 # Install minimal dependencies
 npm install
@@ -33,7 +33,7 @@ npm test
 ```
 fffloyd/
 ├── bin/
-│   └── floyd              # Executable entry point
+│   └── fffloyd.js         # Executable entry point
 ├── lib/
 │   ├── cli.js            # CLI interface and readline
 │   ├── ai.js             # AI provider integration

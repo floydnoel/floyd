@@ -1,189 +1,157 @@
-# fffloyd CLI - Command Reference
+# fffloyd Commands Reference
 
-## Primary Interface: Natural Language
+fffloyd supports both natural language interaction and slash commands for specific actions.
 
-fffloyd is designed to understand natural language requests. Simply describe what you want to build:
+## Natural Language Mode
+
+Simply type naturally to interact with the AI assistant:
 
 ```
-> "create a React component for user profile with avatar and bio"
-> "add form validation to the email field"
-> "refactor this function to use async/await"
-> "write unit tests for the auth module"
-> "explain how this router works"
-> "fix the TypeScript errors in this file"
+> create a function to validate email addresses
+> explain how this authentication flow works
+> help me debug this error message
+> refactor this code to use async/await
+> tell me about this repo
 ```
+
+## Multi-line Input
+
+Use triple backticks to enter multi-line mode:
+
+````
+> ```
+... paste your code here
+... across multiple lines
+... ```
+````
 
 ## Slash Commands
 
-Slash commands are used for CLI management and control, not for coding tasks.
+All commands start with `/` and provide specific functionality:
+
+### Core Commands
+
+#### `/help`
+
+Show all available commands and their descriptions.
+
+#### `/exit` or `/quit`
+
+Exit fffloyd and save session statistics.
+
+#### `/clear`
+
+Clear the terminal screen.
 
 ### Context Management
 
-#### `/clear` (aliases: `/reset`, `/c`)
-
-Clear conversation history and free up context.
-
-```
-/clear              # Clear all history, start fresh
-/clear --keep-files # Clear chat but remember open files
-```
-
-#### `/compact [instructions]`
-
-Intelligently compress conversation history while preserving important context.
-
-```
-/compact                           # Auto-summarize important points
-/compact "keep auth implementation" # Guided summary with focus
-/compact --aggressive              # Maximum compression
-```
-
 #### `/context`
 
-Display visual representation of context usage.
+Display current context usage, including:
 
-```
-/context           # Show context usage as colored grid
-/context --details # Show what's using context
-/context --free    # Show available context
-```
+- Number of messages in conversation
+- Token count and usage percentage
+- Maximum token limit
 
-### Session Management
+#### `/compact`
+
+Compress conversation history to free up context space. This:
+
+- Summarizes older messages
+- Keeps recent messages intact
+- Preserves important context
+
+#### `/copy [file]`
+
+Copy the entire conversation context to clipboard.
+
+- `/copy` - Copy to system clipboard
+- `/copy file` - Save to a timestamped file (fffloyd-context-[timestamp].txt)
+
+### AI Model Management
+
+#### `/model [model-name]`
+
+Switch to a different AI model.
+
+- Without arguments: Shows current model
+- With model name: Switches to specified model
+- Example: `/model anthropic/claude-3.5-sonnet`
+
+#### `/models`
+
+List all available AI models with:
+
+- Model names and IDs
+- Context window sizes
+- Pricing information
+
+### File Operations
+
+#### `/undo`
+
+Undo the last file operation (write, edit, delete).
+
+#### `/save [filename]`
+
+Save the current conversation to a JSON file.
+
+- Without filename: Auto-generates filename with timestamp
+- With filename: Uses specified name
+
+#### `/load <filename>`
+
+Load a previously saved conversation from a JSON file.
+
+### Configuration
+
+#### `/config apikey`
+
+Update your OpenRouter API key.
+
+#### `/config --reset`
+
+Reset all settings to defaults (requires confirmation).
+
+### Repository Tools
+
+#### `/init`
+
+Scan the current repository and generate an AGENTS.md file containing:
+
+- Project structure and metadata
+- Dependencies and scripts
+- Code conventions
+- Testing setup
+- Git information
+
+This file is automatically included in AI conversations to provide project context.
+
+### Session Information
 
 #### `/cost`
 
-Track API usage and costs.
+Display current session costs:
 
-```
-/cost            # Current session cost and tokens
-/cost --detailed # Breakdown by model/operation
-/cost --history  # Historical costs
-```
+- Tokens used
+- Estimated cost
+- Model pricing information
 
-#### `/undo [n]` (alias: `/u`)
+#### `/perf`
 
-Undo file operations (not git operations).
+Show performance metrics:
 
-```
-/undo           # Undo last file change
-/undo 3         # Undo last 3 file changes
-/undo --preview # Show what would be undone
-```
+- Startup time
+- Memory usage
+- Response times
 
-#### `/redo [n]` (alias: `/r`)
+#### `/cache [stats|clear]`
 
-Redo previously undone operations.
+Manage response cache:
 
-```
-/redo   # Redo last undone change
-/redo 2 # Redo 2 changes
-```
-
-### File & Directory Management
-
-#### `/files`
-
-Show currently tracked or modified files.
-
-```
-/files            # List all tracked files
-/files --modified # Show only modified files
-/files --recent   # Recently accessed files
-```
-
-#### `/add-dir [path]`
-
-Add directory to working set.
-
-```
-/add-dir src/            # Add src to working set
-/add-dir ../lib          # Add external library
-/add-dir --recursive src # Add with all subdirectories
-```
-
-#### `/remove-dir [path]`
-
-Remove directory from working set.
-
-```
-/remove-dir tests/ # Stop monitoring tests
-/remove-dir --all  # Clear all directories
-```
-
-#### `/dirs`
-
-List current working directories.
-
-```
-/dirs        # Show all monitored directories
-/dirs --tree # Show as tree structure
-```
-
-### System & Configuration
-
-#### `/config` (alias: `/settings`)
-
-Configure fffloyd settings.
-
-```
-/config             # Show current configuration
-/config theme dark  # Set theme
-/config --export    # Export settings
-/config --import    # Import settings
-```
-
-#### `/model [name]`
-
-Switch between 100+ available AI models via OpenRouter.
-
-```
-/model                           # Show current model and list available
-/model claude-3.5-sonnet         # Switch to Claude 3.5 Sonnet
-/model gpt-4-turbo               # Switch to GPT-4 Turbo
-/model gemini-pro-1.5            # Switch to Gemini Pro 1.5
-/model llama-3.1-405b            # Switch to Llama 3.1 405B
-/model --list                    # List all available models with pricing
-/model --search "fast"           # Search for models by capability
-```
-
-#### `/doctor`
-
-Diagnose and verify installation.
-
-```
-/doctor           # Run all diagnostics
-/doctor --fix     # Auto-fix issues
-/doctor --verbose # Detailed diagnostics
-```
-
-#### `/help [topic]` (alias: `/h`)
-
-Show help information.
-
-```
-/help          # General help
-/help commands # List all commands
-/help context  # Context management help
-```
-
-#### `/tips`
-
-Show usage tips.
-
-```
-/tips             # Random tip
-/tips context     # Context management tips
-/tips performance # Performance tips
-```
-
-#### `/version`
-
-Show version information.
-
-```
-/version         # Show fffloyd version
-/version --check # Check for updates
-```
+- `/cache` - Show cache status
+- `/cache stats` - Display detailed cache statistics
+- `/cache clear` - Clear all cached responses
 
 #### `/exit` (aliases: `/quit`, `/q`)
 
@@ -196,33 +164,12 @@ Exit fffloyd.
 
 ## Smart Features
 
-### Implicit Commands
+## Command Tips
 
-These work without the slash prefix:
-
-- `clear` → `/clear`
-- `exit` or `quit` → `/exit`
-- `help` → `/help`
-- `undo` → `/undo`
-
-### Context Awareness
-
-fffloyd automatically:
-
-- Tracks which files are being discussed
-- Maintains symbol tables for code understanding
-- Monitors file changes in working directories
-- Preserves context across related operations
-
-### Command Shortcuts
-
-Single-letter aliases for frequent commands:
-
-- `/c` → `/clear`
-- `/h` → `/help`
-- `/q` → `/quit`
-- `/u` → `/undo`
-- `/r` → `/redo`
+1. **Tab Completion**: Press Tab to auto-complete commands
+2. **Command History**: Use arrow keys to navigate through previous commands
+3. **Case Insensitive**: Commands work in any case (`/help` or `/HELP`)
+4. **Partial Matching**: Some commands accept partial matches
 
 ## Usage Examples
 

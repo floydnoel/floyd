@@ -379,7 +379,7 @@ import assert from 'node:assert/strict';
 ```
 fffloyd/
 ├── bin/
-│   └── floyd          # Executable entry point
+│   └── fffloyd.js     # Executable entry point
 ├── lib/               # Core modules
 ├── test/              # Test files
 └── package.json       # Minimal dependencies
